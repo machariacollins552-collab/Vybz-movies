@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "VYBE",
+    "slug": "vybe-movies",
+    "version": "1.0.0",
+    "scheme": "vybe",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#0C1816",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0C1816"
+    },
+    "android": {
+      "package": "com.vybe.movies",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0C1816"
+      },
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-video",
+      "./plugins/withAndroidTV"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
