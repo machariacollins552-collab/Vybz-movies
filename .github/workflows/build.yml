@@ -32,8 +32,22 @@ jobs:
         continue-on-error: true
       - name: Generate the Android project
         run: npx expo prebuild --platform android --no-install
+      - name: Diagnose native module metadata
+        continue-on-error: true
+        run: |
+          npm ls --depth=0 2>&1 | head -60
+          cd android
+          npx expo-modules-autolinking resolve --platform android --json > "$RUNNER_TEMP/autolinking.json" || echo "resolve command failed"
+          node -e "
+            const j = JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP + '/autolinking.json', 'utf8'));
+            const mods = j.modules || [];
+            console.log('modules:', mods.map((m, i) => i + ':' + m.packageName).join('  '));
+            mods.forEach((m, i) => (m.projects || []).forEach((p, k) => {
+              if (p.publication && !p.publication.version) console.log('MISSING VERSION ->', i, m.packageName, JSON.stringify(p.publication));
+            }));
+          "
       - name: Build release APK
-        run: cd android && ./gradlew assembleRelease --no-daemon
+        run: cd android && ./gradlew assembleRelease --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: vybe-apk

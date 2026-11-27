@@ -260,7 +260,7 @@ export default function Player() {
   return (
     <View style={styles.root}>
       <StatusBar hidden />
-      <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="contain" nativeControls={false} allowsFullscreen={false} />
+      <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="contain" nativeControls={false} fullscreenOptions={{ enable: false }} />
 
       {isSong && title.data?.poster_url ? (
         <View style={[StyleSheet.absoluteFill, styles.songArt]} pointerEvents="none">
