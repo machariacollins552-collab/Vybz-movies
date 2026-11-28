@@ -289,3 +289,17 @@ begin
 end $$;
 revoke all on function public.admin_top_titles(int) from public, anon;
 grant execute on function public.admin_top_titles(int) to authenticated;
+
+-- Uploads from the admin's phone: public-read bucket, admin-only writes (50 MB = free-plan cap).
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('media', 'media', true, 52428800)
+on conflict (id) do update set public = true, file_size_limit = 52428800;
+drop policy if exists media_admin_insert on storage.objects;
+create policy media_admin_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'media' and public.is_admin());
+drop policy if exists media_admin_update on storage.objects;
+create policy media_admin_update on storage.objects for update to authenticated
+  using (bucket_id = 'media' and public.is_admin()) with check (bucket_id = 'media' and public.is_admin());
+drop policy if exists media_admin_delete on storage.objects;
+create policy media_admin_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'media' and public.is_admin());

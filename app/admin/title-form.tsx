@@ -6,6 +6,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Card, Field, Toggle } from '@/components/Form';
+import { UploadButton } from '@/components/UploadButton';
 import { Button, Chip, ErrorState, IconButton, Loading, text } from '@/components/ui';
 import {
   fetchSources, fetchSubtitles, fetchTitle, saveTitle, tmdbDetails, tmdbEnabled, tmdbSearch,
@@ -179,7 +180,9 @@ export default function TitleForm() {
         <Field label="Title *" value={f.title} onChangeText={(v) => set('title', v)} autoCapitalize="words" />
         <Field label="Description" value={f.overview} onChangeText={(v) => set('overview', v)} multiline autoCapitalize="sentences" />
         <Field label="Poster image link" value={f.poster} onChangeText={(v) => set('poster', v)} placeholder="https://…" keyboardType="url" />
+        <UploadButton kind="image" label="Choose poster from phone" onDone={(u) => set('poster', u)} />
         <Field label="Backdrop image link" value={f.backdrop} onChangeText={(v) => set('backdrop', v)} placeholder="https://…  (wide image for the banner)" keyboardType="url" />
+        <UploadButton kind="image" label="Choose backdrop from phone" onDone={(u) => set('backdrop', u)} />
         <View style={{ flexDirection: 'row', gap: 12 }}>
           <View style={{ flex: 1.3 }}><Field label="Release date" value={f.date} onChangeText={(v) => set('date', v)} placeholder="2024-08-31" /></View>
           <View style={{ flex: 1 }}><Field label="Rating (0–10)" value={f.rating} onChangeText={(v) => set('rating', v)} keyboardType="decimal-pad" /></View>
@@ -206,6 +209,11 @@ export default function TitleForm() {
               placeholder={'1080p | https://…/movie-1080.mp4\n720p | https://…/movie-720.mp4'}
               hint="One link per line as  quality | https link. Use .mp4 or .m3u8 (HLS). A bare link counts as “Auto”. Only https links work."
             />
+            <UploadButton
+              kind="video"
+              label="Choose video or audio from phone"
+              onDone={(u) => set('sources', (f.sources.trim() ? f.sources.trim() + '\n' : '') + u)}
+            />
             <Field
               label="Subtitles"
               value={f.subs}
@@ -213,6 +221,11 @@ export default function TitleForm() {
               multiline
               placeholder={'en | English | https://…/movie.en.vtt'}
               hint="One per line as  language | label | https link to a .vtt file."
+            />
+            <UploadButton
+              kind="subtitle"
+              label="Choose .vtt subtitle from phone"
+              onDone={(u) => set('subs', (f.subs.trim() ? f.subs.trim() + '\n' : '') + 'en | English | ' + u)}
             />
           </>
         )}
