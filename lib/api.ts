@@ -203,6 +203,7 @@ export interface TitleInput {
   tmdb_id: number | null;
   is_published: boolean;
   is_featured: boolean;
+  allow_download: boolean;
 }
 
 export interface SourceInput { quality: string; url: string }

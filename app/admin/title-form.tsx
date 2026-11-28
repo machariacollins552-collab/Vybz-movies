@@ -19,7 +19,7 @@ import { isHttps, parseYouTubeId } from '@/lib/util';
 
 const EMPTY = {
   kind: 'movie' as Kind, title: '', overview: '', poster: '', backdrop: '', date: '', rating: '', runtime: '',
-  genres: '', cast: '', trailer: '', sources: '', subs: '', published: true, featured: false, tmdbId: null as number | null,
+  genres: '', cast: '', trailer: '', sources: '', subs: '', published: true, featured: false, allowDownload: false, tmdbId: null as number | null,
 };
 
 export default function TitleForm() {
@@ -52,7 +52,7 @@ export default function TitleForm() {
       kind: t.kind, title: t.title, overview: t.overview ?? '', poster: t.poster_url ?? '', backdrop: t.backdrop_url ?? '',
       date: t.release_date ?? '', rating: t.rating != null ? String(t.rating) : '', runtime: t.runtime_minutes != null ? String(t.runtime_minutes) : '',
       genres: t.genres.map((g) => g.name).join(', '), cast: formatCast(t.cast_members), trailer: t.trailer_youtube_id ?? '',
-      sources: formatSources(src), subs: formatSubtitles(subs), published: t.is_published, featured: t.is_featured, tmdbId: t.tmdb_id,
+      sources: formatSources(src), subs: formatSubtitles(subs), published: t.is_published, featured: t.is_featured, allowDownload: t.allow_download, tmdbId: t.tmdb_id,
     });
     setRights(true); // already in the catalogue
   }, [existing.data]);
@@ -121,7 +121,7 @@ export default function TitleForm() {
         {
           id, kind: f.kind, title: f.title.trim(), overview: f.overview.trim() || null, poster_url: f.poster.trim() || null,
           backdrop_url: f.backdrop.trim() || null, release_date: f.date.trim() || null, rating, runtime_minutes: runtime,
-          cast_members: parseCast(f.cast), trailer_youtube_id: trailer, tmdb_id: f.tmdbId, is_published: f.published, is_featured: f.featured,
+          cast_members: parseCast(f.cast), trailer_youtube_id: trailer, tmdb_id: f.tmdbId, is_published: f.published, is_featured: f.featured, allow_download: f.allowDownload,
         },
         f.genres.split(','),
         src.items,
@@ -220,6 +220,12 @@ export default function TitleForm() {
         <Card>
           <Toggle label="Published" hint="Off = draft, visible only to admins." value={f.published} onValueChange={(v) => set('published', v)} />
           <Toggle label="Featured on Home banner" value={f.featured} onValueChange={(v) => set('featured', v)} />
+          <Toggle
+            label="Allow viewers to download"
+            hint="Only turn on if you own or are licensed to distribute this file. Needs a direct video link (MP4/WebM), not a .m3u8 stream. Movies and songs only."
+            value={f.allowDownload}
+            onValueChange={(v) => set('allowDownload', v)}
+          />
         </Card>
 
         <Pressable onPress={() => setRights(!rights)} style={styles.rights} accessibilityRole="checkbox" accessibilityState={{ checked: rights }}>

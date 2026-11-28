@@ -58,6 +58,7 @@ create table if not exists public.titles (
   tmdb_id int,
   is_published boolean not null default true,
   is_featured boolean not null default false,
+  allow_download boolean not null default false,
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now()
 );

@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { DownloadButton } from '@/components/DownloadButton';
 import { Row } from '@/components/Row';
 import { TrailerModal } from '@/components/Trailer';
 import { Button, Chip, ErrorState, Focusable, IconButton, Loading, text } from '@/components/ui';
@@ -106,6 +107,7 @@ export default function TitleDetails() {
                 Share.share({ message: `Watch "${t.title}" on VYBE${url ? ' ' + url : ''}`, url }).catch(() => {});
               }}
             />
+            <DownloadButton title={t} />
             {t.trailer_youtube_id ? (
               <Button label="Trailer" icon="logo-youtube" variant="ghost" onPress={() => setTrailer(t.trailer_youtube_id)} />
             ) : null}

@@ -27,6 +27,7 @@ export interface Title {
   tmdb_id: number | null;
   is_published: boolean;
   is_featured: boolean;
+  allow_download: boolean;
   created_at: string;
   genres: Genre[];
 }
