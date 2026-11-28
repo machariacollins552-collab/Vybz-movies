@@ -42,9 +42,15 @@ export function qualityRank(q: string) {
   return /auto/i.test(q) ? 100000 : 1;
 }
 
-export function pickDefaultQuality<T extends { quality: string }>(sources: T[]): T | undefined {
+export function pickDefaultQuality<T extends { quality: string }>(sources: T[], dataSaver = false): T | undefined {
   if (!sources.length) return undefined;
   const sorted = [...sources].sort((a, b) => qualityRank(b.quality) - qualityRank(a.quality));
+  if (dataSaver) {
+    const low = sorted.filter((s) => !/auto/i.test(s.quality) && qualityRank(s.quality) <= 480);
+    if (low.length) return low[0];
+    const fixed = sorted.filter((s) => !/auto/i.test(s.quality));
+    if (fixed.length) return fixed[fixed.length - 1];
+  }
   const auto = sorted.find((s) => /auto/i.test(s.quality));
   if (auto) return auto;
   return sorted.find((s) => qualityRank(s.quality) <= 720) ?? sorted[sorted.length - 1];

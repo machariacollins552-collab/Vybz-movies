@@ -24,7 +24,7 @@ function Slide({ item, width, height }: { item: Title; width: number; height: nu
         contentFit="cover"
         transition={400}
       />
-      <LinearGradient colors={['rgba(12,24,22,0.2)', 'rgba(12,24,22,0.55)', colors.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['rgba(0,0,0,0.25)', 'rgba(0,0,0,0.6)', colors.bg]} style={StyleSheet.absoluteFill} />
       <View style={styles.copy}>
         <Text style={styles.kicker}>{meta}</Text>
         <Text numberOfLines={2} style={[text.h1, { fontSize: width > 700 ? 48 : 34, lineHeight: width > 700 ? 54 : 40 }]}>
@@ -36,7 +36,7 @@ function Slide({ item, width, height }: { item: Title; width: number; height: nu
           </Text>
         ) : null}
         <View style={styles.actions}>
-          <Button label="Watch now" icon="play" onPress={() => router.push(item.kind === 'series' ? `/title/${item.id}` : `/player/${item.id}`)} />
+          <Button variant="light" label="Play" icon="play" onPress={() => router.push(item.kind === 'series' ? `/title/${item.id}` : `/player/${item.id}`)} />
           <IconButton
             icon={inList ? 'checkmark' : 'add'}
             label={inList ? 'Remove from My List' : 'Add to My List'}
@@ -101,9 +101,9 @@ export function Hero({ items }: { items: Title[] }) {
 
 const styles = StyleSheet.create({
   copy: { position: 'absolute', left: 16, right: 16, bottom: 28, gap: 10 },
-  kicker: { color: colors.accent, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase', fontWeight: '700' },
+  kicker: { color: colors.text, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase', fontWeight: '700' },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 6 },
   dots: { position: 'absolute', bottom: 8, alignSelf: 'center', flexDirection: 'row', gap: 6 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.3)' },
-  dotOn: { width: 18, backgroundColor: colors.accent },
+  dotOn: { width: 18, backgroundColor: colors.text },
 });

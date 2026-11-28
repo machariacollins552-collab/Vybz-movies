@@ -1,8 +1,9 @@
 import React from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Poster } from './Poster';
 import { SectionTitle, Skeleton } from './ui';
+import { colors } from '@/lib/theme';
 import { useLayout } from '@/lib/util';
 import type { Progress, Title } from '@/lib/types';
 
@@ -76,3 +77,34 @@ export function ContinueRow({ items }: { items: Progress[] }) {
     </View>
   );
 }
+
+/** Numbered "Top 10" row: big outlined numerals beside each poster. */
+export function TopRow({ heading, items }: { heading: string; items?: Title[] }) {
+  const { posterW, gutter } = useLayout();
+  if (!items?.length) return null;
+  const top = items.slice(0, 10);
+  return (
+    <View style={{ marginTop: 26 }}>
+      <SectionTitle>{heading}</SectionTitle>
+      <FlatList
+        horizontal
+        data={top}
+        keyExtractor={(t) => t.id}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: gutter, gap: 4, paddingVertical: 6 }}
+        renderItem={({ item, index }) => (
+          <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
+            <Text style={[topStyles.num, { fontSize: posterW * 1.05, lineHeight: posterW * 1.25, width: index === 9 ? posterW * 1.25 : posterW * 0.7 }]}>
+              {index + 1}
+            </Text>
+            <Poster title={item} width={posterW} />
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+const topStyles = StyleSheet.create({
+  num: { color: colors.bg, fontWeight: '900', textAlign: 'right', letterSpacing: -6, textShadowColor: '#8A8A8A', textShadowRadius: 1, textShadowOffset: { width: 1, height: 0 }, marginRight: -10, zIndex: 1 },
+});

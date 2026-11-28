@@ -7,17 +7,17 @@
     "orientation": "default",
     "userInterfaceStyle": "dark",
     "icon": "./assets/icon.png",
-    "backgroundColor": "#0C1816",
+    "backgroundColor": "#0A0A0A",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0C1816"
+      "backgroundColor": "#0A0A0A"
     },
     "android": {
       "package": "com.vybe.movies",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0C1816"
+        "backgroundColor": "#0A0A0A"
       },
       "blockedPermissions": ["android.permission.RECORD_AUDIO"]
     },

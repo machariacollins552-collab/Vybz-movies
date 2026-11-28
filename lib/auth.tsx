@@ -12,6 +12,7 @@ interface AuthValue {
   signUp: (email: string, password: string, name: string) => Promise<{ needsConfirmation: boolean }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
+  updatePassword: (password: string) => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
 
@@ -74,6 +75,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       },
       async resetPassword(email) {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim());
+        if (error) throw new Error(error.message);
+      },
+      async updatePassword(password) {
+        const { error } = await supabase.auth.updateUser({ password });
         if (error) throw new Error(error.message);
       },
       async refreshProfile() {

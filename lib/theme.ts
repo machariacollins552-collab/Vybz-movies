@@ -1,23 +1,25 @@
 import { Platform } from 'react-native';
 
 export const colors = {
-  bg: '#0C1816',
-  surface: '#14262A',
-  surface2: '#1B3236',
-  border: '#24403F',
-  text: '#F4EFEA',
-  muted: '#9AAAA6',
-  accent: '#E8A58C',
-  accentText: '#1A0F0B',
-  danger: '#E5736A',
-  success: '#7CC9A0',
-  scrim: 'rgba(8,16,15,0.72)',
+  bg: '#0A0A0A',
+  surface: '#181818',
+  surface2: '#2A2A2A',
+  border: '#333333',
+  text: '#F5F5F5',
+  muted: '#A3A3A3',
+  accent: '#E50914',
+  accentText: '#FFFFFF',
+  gold: '#F5C518',
+  danger: '#FF5A4F',
+  success: '#46D369',
+  scrim: 'rgba(0,0,0,0.75)',
 };
 
+// Bold sans-serif headings (cinematic streaming look)
 export const serif = Platform.select({
-  ios: 'Georgia',
-  android: 'serif',
-  default: 'Georgia, "Times New Roman", serif',
+  ios: 'System',
+  android: 'sans-serif',
+  default: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
 }) as string;
 
 export const radius = { sm: 8, md: 14, lg: 22, pill: 999 };

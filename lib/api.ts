@@ -350,3 +350,8 @@ export async function tmdbDetails(hit: TmdbHit) {
     tmdb_id: hit.id,
   };
 }
+
+export async function clearWatchHistory(userId: string) {
+  const { error } = await supabase.from('watch_progress').delete().eq('user_id', userId);
+  if (error) fail(error);
+}

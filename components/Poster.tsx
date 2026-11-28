@@ -46,7 +46,7 @@ export function Poster({
         )}
         {title.rating ? (
           <View style={styles.rating}>
-            <Ionicons name="star" size={10} color={colors.accent} />
+            <Ionicons name="star" size={10} color={colors.gold} />
             <Text style={styles.ratingText}>{Number(title.rating).toFixed(1)}</Text>
           </View>
         ) : null}

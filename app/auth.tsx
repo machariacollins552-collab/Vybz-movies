@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Button, text } from '@/components/ui';
+import { PasswordField } from '@/components/PasswordField';
 import { useAuth } from '@/lib/auth';
 import { colors, radius, serif } from '@/lib/theme';
 
@@ -75,7 +76,7 @@ export default function Auth() {
           ) : null}
           <Field label="Email" value={email} onChangeText={setEmail} keyboardType="email-address" autoComplete="email" autoCapitalize="none" />
           {mode !== 'reset' ? (
-            <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} hint={mode === 'signup' ? 'At least 8 characters' : undefined} />
+            <PasswordField label="Password" value={password} onChangeText={setPassword} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} hint={mode === 'signup' ? 'At least 8 characters' : undefined} />
           ) : null}
 
           {error ? <Text style={styles.error}>{error}</Text> : null}

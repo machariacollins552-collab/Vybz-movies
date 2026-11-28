@@ -11,6 +11,7 @@ import { Button, Focusable } from '@/components/ui';
 import { fetchEpisodes, fetchProgress, fetchSources, fetchSubtitles, fetchTitle, saveProgress } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { colors, radius, serif } from '@/lib/theme';
+import { getSettings, useSettings } from '@/lib/settings';
 import { fmtTime, isHls, pickDefaultQuality, qualityRank } from '@/lib/util';
 import { activeCue, parseVtt, type Cue } from '@/lib/vtt';
 
@@ -84,8 +85,18 @@ export default function Player() {
 
   // ── choose the default quality once sources arrive
   useEffect(() => {
-    if (sources.data && srcId === null) setSrcId(pickDefaultQuality(sources.data)?.id ?? null);
+    if (sources.data && srcId === null) setSrcId(pickDefaultQuality(sources.data, getSettings().dataSaver)?.id ?? null);
   }, [sources.data, srcId]);
+
+  // ── honour "subtitles on by default" (English first, otherwise the first track)
+  const [settings] = useSettings();
+  const subsAuto = useRef(false);
+  useEffect(() => {
+    if (subsAuto.current || !settings.subtitlesByDefault || !subs.data?.length) return;
+    subsAuto.current = true;
+    const pick = subs.data.find((x) => /^en/i.test(x.language)) ?? subs.data[0];
+    setSubId(pick.id);
+  }, [subs.data, settings.subtitlesByDefault]);
 
   // ── load (or reload) the selected source; keep the position when switching quality
   const ready = sources.isSuccess && (!uid || progress.isFetched);
@@ -166,7 +177,7 @@ export default function Player() {
       }),
       player.addListener('playToEnd', () => {
         saveRef.current(durRef.current);
-        goNextRef.current();
+        if (getSettings().autoplayNext) goNextRef.current();
       }),
     ];
     return () => subsList.forEach((s) => s.remove());

@@ -23,11 +23,14 @@ const EMPTY = {
 };
 
 export default function TitleForm() {
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  const { id, kind: presetKind } = useLocalSearchParams<{ id?: string; kind?: string }>();
   const router = useRouter();
   const qc = useQueryClient();
   const { session } = useAuth();
-  const [f, setF] = useState(EMPTY);
+  const [f, setF] = useState(() => ({
+    ...EMPTY,
+    kind: (['movie', 'series', 'song'].includes(presetKind ?? '') ? presetKind : 'movie') as Kind,
+  }));
   const [rights, setRights] = useState(false);
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);

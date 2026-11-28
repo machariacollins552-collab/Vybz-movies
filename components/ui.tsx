@@ -67,13 +67,13 @@ export function Button({
   label: string;
   onPress?: () => void;
   icon?: IconName;
-  variant?: 'primary' | 'ghost' | 'danger';
+  variant?: 'primary' | 'ghost' | 'danger' | 'light';
   busy?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   const primary = variant === 'primary';
-  const fg = primary ? colors.accentText : variant === 'danger' ? colors.danger : colors.text;
+  const fg = primary ? colors.accentText : variant === 'light' ? '#000000' : variant === 'danger' ? colors.danger : colors.text;
   return (
     <Focusable
       onPress={onPress}
@@ -82,6 +82,7 @@ export function Button({
       style={[
         styles.btn,
         primary && { backgroundColor: colors.accent },
+        variant === 'light' && { backgroundColor: '#FFFFFF' },
         variant === 'ghost' && { backgroundColor: colors.surface2 },
         variant === 'danger' && { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.danger },
         style,
@@ -122,7 +123,7 @@ export function IconButton({
 export function Chip({ label, active, onPress }: { label: string; active?: boolean; onPress?: () => void }) {
   return (
     <Focusable onPress={onPress} accessibilityLabel={label} ring={false} style={[styles.chip, active && styles.chipActive]}>
-      <Text style={[styles.chipText, active && { color: colors.accentText, fontWeight: '700' }]}>{label}</Text>
+      <Text style={[styles.chipText, active && { color: '#000000', fontWeight: '700' }]}>{label}</Text>
     </Focusable>
   );
 }
@@ -186,8 +187,8 @@ export function Empty({ icon = 'film-outline', title, body, action }: { icon?: I
 }
 
 export const text = StyleSheet.create({
-  h1: { color: colors.text, fontFamily: serif, fontSize: 34, lineHeight: 40, fontWeight: '600' } as TextStyle,
-  h2: { color: colors.text, fontFamily: serif, fontSize: 22, fontWeight: '600' } as TextStyle,
+  h1: { color: colors.text, fontFamily: serif, fontSize: 34, lineHeight: 40, fontWeight: '800' } as TextStyle,
+  h2: { color: colors.text, fontFamily: serif, fontSize: 22, fontWeight: '700' } as TextStyle,
   body: { color: colors.text, fontSize: 15, lineHeight: 22 } as TextStyle,
   muted: { color: colors.muted, fontSize: 13 } as TextStyle,
   label: { color: colors.muted, fontSize: 12, fontWeight: '600', letterSpacing: 0.6, textTransform: 'uppercase' } as TextStyle,
@@ -221,11 +222,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  chipActive: { backgroundColor: colors.accent, borderColor: colors.accent },
+  chipActive: { backgroundColor: '#FFFFFF', borderColor: '#FFFFFF' },
   chipText: { color: colors.text, fontSize: 14 },
   sectionRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 16, marginBottom: 10 },
-  sectionTitle: { color: colors.text, fontFamily: serif, fontSize: 20, fontWeight: '600' },
-  sectionAction: { color: colors.accent, fontSize: 14 },
+  sectionTitle: { color: colors.text, fontFamily: serif, fontSize: 20, fontWeight: '700' },
+  sectionAction: { color: colors.muted, fontSize: 14, fontWeight: '600' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 8 },
   stateTitle: { color: colors.text, fontFamily: serif, fontSize: 20, marginTop: 8, textAlign: 'center' },
   stateBody: { color: colors.muted, fontSize: 14, textAlign: 'center', maxWidth: 420, lineHeight: 20 },

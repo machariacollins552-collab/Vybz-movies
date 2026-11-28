@@ -69,7 +69,7 @@ export default function TitleDetails() {
       <ScrollView contentContainerStyle={{ paddingBottom: 60 }}>
         <View style={{ height: wide ? 460 : 340 }}>
           <Image source={{ uri: t.backdrop_url ?? t.poster_url ?? undefined }} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} />
-          <LinearGradient colors={['rgba(12,24,22,0.25)', 'rgba(12,24,22,0.6)', colors.bg]} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={['rgba(0,0,0,0.25)', 'rgba(0,0,0,0.6)', colors.bg]} style={StyleSheet.absoluteFill} />
         </View>
 
         <View style={{ paddingHorizontal: gutter, marginTop: -140, gap: 12, maxWidth: 900 }}>

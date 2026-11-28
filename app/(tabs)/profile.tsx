@@ -95,8 +95,9 @@ export default function Profile() {
         <Button label="Save name" variant="ghost" onPress={save} busy={saving} style={{ marginTop: 12, alignSelf: 'flex-start' }} />
 
         {isAdmin ? (
-          <Button label="Open admin dashboard" icon="shield-checkmark" onPress={() => router.push('/admin')} style={{ marginTop: 28 }} />
+          <Button label="Add movies, series & songs" icon="add-circle" onPress={() => router.push('/(tabs)/studio')} style={{ marginTop: 28 }} />
         ) : null}
+        <Button label="Settings" variant="ghost" icon="settings-outline" onPress={() => router.push('/settings')} style={{ marginTop: 16 }} />
         <Button label="Sign out" variant="danger" icon="log-out-outline" onPress={confirmSignOut} style={{ marginTop: 16 }} />
       </ScrollView>
     </SafeAreaView>
