@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Image } from 'expo-image';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -15,9 +15,16 @@ import { year } from '@/lib/util';
 
 type Tab = 'titles' | 'users';
 
+const ADD_OPTIONS: { kind: Kind; label: string; icon: React.ComponentProps<typeof Ionicons>['name'] }[] = [
+  { kind: 'movie', label: 'Add movie', icon: 'film-outline' },
+  { kind: 'series', label: 'Add series', icon: 'tv-outline' },
+  { kind: 'song', label: 'Add song', icon: 'musical-notes-outline' },
+];
+
 export default function AdminDashboard() {
   const router = useRouter();
   const params = useLocalSearchParams<{ tab?: string }>();
+  const [addOpen, setAddOpen] = useState(false);
   const [tab, setTab] = useState<Tab>(params.tab === 'users' ? 'users' : 'titles');
   const stats = useQuery({ queryKey: ['admin', 'stats'], queryFn: fetchAdminStats });
 
@@ -26,7 +33,6 @@ export default function AdminDashboard() {
       <View style={styles.header}>
         <IconButton icon="chevron-back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
         <Text style={[text.h2, { flex: 1 }]}>Admin</Text>
-        <Button label="Add title" icon="add" onPress={() => router.push('/admin/title-form')} style={{ minHeight: 44 }} />
       </View>
 
       <View style={styles.stats}>
@@ -43,6 +49,35 @@ export default function AdminDashboard() {
       </View>
 
       {tab === 'titles' ? <TitlesTab /> : <UsersTab />}
+
+      {addOpen ? <Pressable style={styles.scrim} onPress={() => setAddOpen(false)} accessibilityLabel="Close menu" /> : null}
+      <View style={styles.fabWrap} pointerEvents="box-none">
+        {addOpen
+          ? ADD_OPTIONS.map((o) => (
+              <Pressable
+                key={o.kind}
+                accessibilityRole="button"
+                accessibilityLabel={o.label}
+                style={styles.fabItem}
+                onPress={() => {
+                  setAddOpen(false);
+                  router.push(`/admin/title-form?kind=${o.kind}`);
+                }}
+              >
+                <Text style={styles.fabItemText}>{o.label}</Text>
+                <Ionicons name={o.icon} size={20} color={colors.text} />
+              </Pressable>
+            ))
+          : null}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={addOpen ? 'Close add menu' : 'Add movie, series or song'}
+          style={styles.fab}
+          onPress={() => setAddOpen((v) => !v)}
+        >
+          <Ionicons name={addOpen ? 'close' : 'add'} size={32} color="#fff" />
+        </Pressable>
+      </View>
     </SafeAreaView>
   );
 }
@@ -180,6 +215,11 @@ function UsersTab() {
 }
 
 const styles = StyleSheet.create({
+  scrim: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.6)' },
+  fabWrap: { position: 'absolute', right: 20, bottom: 24, alignItems: 'flex-end', gap: 12 },
+  fab: { width: 60, height: 60, borderRadius: 30, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center', elevation: 6 },
+  fabItem: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 18, height: 48, borderRadius: 24, backgroundColor: colors.surface2, elevation: 6 },
+  fabItemText: { color: colors.text, fontSize: 15, fontWeight: '700' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16 },
   stats: { flexDirection: 'row', marginHorizontal: 16, marginBottom: 12, paddingVertical: 14, borderRadius: radius.md, backgroundColor: colors.surface },
   statN: { color: colors.text, fontFamily: serif, fontSize: 22 },
