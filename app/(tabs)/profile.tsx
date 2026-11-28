@@ -97,6 +97,7 @@ export default function Profile() {
         {isAdmin ? (
           <Button label="Add movies, series & songs" icon="add-circle" onPress={() => router.push('/(tabs)/studio')} style={{ marginTop: 28 }} />
         ) : null}
+        <Button label="Watch history" variant="ghost" icon="time-outline" onPress={() => router.push('/history')} style={{ marginTop: 16 }} />
         <Button label="Settings" variant="ghost" icon="settings-outline" onPress={() => router.push('/settings')} style={{ marginTop: 16 }} />
         <Button label="Sign out" variant="danger" icon="log-out-outline" onPress={confirmSignOut} style={{ marginTop: 16 }} />
       </ScrollView>

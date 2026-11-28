@@ -355,3 +355,10 @@ export async function clearWatchHistory(userId: string) {
   const { error } = await supabase.from('watch_progress').delete().eq('user_id', userId);
   if (error) fail(error);
 }
+
+export interface TopWatched { title_id: string; title: string; kind: string; viewers: number; completions: number }
+export async function fetchTopWatched(limit = 10): Promise<TopWatched[]> {
+  const { data, error } = await supabase.rpc('admin_top_titles', { p_limit: limit });
+  fail(error);
+  return (data ?? []) as TopWatched[];
+}

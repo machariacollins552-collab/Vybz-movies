@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Platform, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useQuery } from '@tanstack/react-query';
@@ -98,6 +98,14 @@ export default function TitleDetails() {
             />
             <IconButton icon={inList ? 'checkmark' : 'add'} label={inList ? 'Remove from My List' : 'Add to My List'} active={inList} onPress={() => watchlist.toggle(t.id)} />
             <IconButton icon={isFav ? 'heart' : 'heart-outline'} label={isFav ? 'Remove from favourites' : 'Add to favourites'} active={isFav} onPress={() => favorites.toggle(t.id)} />
+            <IconButton
+              icon="share-social-outline"
+              label="Share"
+              onPress={() => {
+                const url = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.href : undefined;
+                Share.share({ message: `Watch "${t.title}" on VYBE${url ? ' ' + url : ''}`, url }).catch(() => {});
+              }}
+            />
             {t.trailer_youtube_id ? (
               <Button label="Trailer" icon="logo-youtube" variant="ghost" onPress={() => setTrailer(t.trailer_youtube_id)} />
             ) : null}

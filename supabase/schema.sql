@@ -272,3 +272,19 @@ on conflict (slug) do nothing;
 
 -- ───────────── FIRST ADMIN (run AFTER you create your account in the app) ─────────────
 -- update public.profiles set role = 'admin' where email = 'YOUR-EMAIL-HERE';
+
+-- Admin analytics: most-watched titles (admins only; aggregates, no per-user data).
+create or replace function public.admin_top_titles(p_limit int default 10)
+returns table (title_id uuid, title text, kind text, viewers bigint, completions bigint)
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.is_admin() then raise exception 'admins only'; end if;
+  return query
+    select t.id, t.title, t.kind::text, count(distinct w.user_id), count(*) filter (where w.completed)
+    from public.watch_progress w join public.titles t on t.id = w.title_id
+    group by t.id, t.title, t.kind
+    order by count(distinct w.user_id) desc, count(*) desc
+    limit greatest(least(p_limit, 50), 1);
+end $$;
+revoke all on function public.admin_top_titles(int) from public, anon;
+grant execute on function public.admin_top_titles(int) to authenticated;

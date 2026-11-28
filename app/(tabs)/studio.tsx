@@ -5,7 +5,7 @@ import { Redirect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Focusable, text } from '@/components/ui';
-import { fetchAdminStats } from '@/lib/api';
+import { fetchAdminStats, fetchTopWatched } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { colors, radius } from '@/lib/theme';
 
@@ -22,6 +22,7 @@ export default function Studio() {
   const router = useRouter();
   const { isAdmin } = useAuth();
   const stats = useQuery({ queryKey: ['admin', 'stats'], queryFn: fetchAdminStats, enabled: isAdmin });
+  const top = useQuery({ queryKey: ['admin', 'top'], queryFn: () => fetchTopWatched(8), enabled: isAdmin });
   if (!isAdmin) return <Redirect href="/" />;
 
   return (
@@ -68,6 +69,21 @@ export default function Studio() {
           <Stat n={stats.data?.drafts} label="Drafts" />
           <Stat n={stats.data?.users} label="Users" />
         </View>
+
+        <Text style={styles.section}>Most watched</Text>
+        <View style={styles.topBox}>
+          {top.data?.length ? (
+            top.data.map((t, i) => (
+              <Focusable key={t.title_id} onPress={() => router.push(`/admin/title-form?id=${t.title_id}`)} accessibilityLabel={`Edit ${t.title}`} style={styles.topRow}>
+                <Text style={styles.topRank}>{i + 1}</Text>
+                <Text style={styles.rowText} numberOfLines={1}>{t.title}</Text>
+                <Text style={text.muted}>{t.viewers} viewer{t.viewers === 1 ? '' : 's'} · {t.completions} finished</Text>
+              </Focusable>
+            ))
+          ) : (
+            <Text style={[text.muted, { padding: 16 }]}>{top.isLoading ? 'Loading…' : 'No views yet. Viewing stats appear once people start watching.'}</Text>
+          )}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -101,5 +117,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, marginBottom: 8, borderRadius: radius.md, backgroundColor: colors.surface },
   rowText: { flex: 1, color: colors.text, fontSize: 15 },
   stats: { flexDirection: 'row', paddingVertical: 16, borderRadius: radius.md, backgroundColor: colors.surface },
+  topBox: { borderRadius: radius.md, backgroundColor: colors.surface, overflow: 'hidden' },
+  topRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
+  topRank: { color: colors.accent, fontWeight: '900', fontSize: 18, width: 22 },
   statN: { color: colors.text, fontSize: 22, fontWeight: '700' },
 });
